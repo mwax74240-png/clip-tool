@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قصّ · Clip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 data-i18n="title">قصّ</h1>
+    <button id="langBtn" type="button">English</button>
+  </header>
+
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept="video/*">
+    <strong data-i18n="pick">اختار فيديو من جهازك</strong>
+    <span data-i18n="pickHint">MP4 أو WebM أو MOV · الملف بيفضل على جهازك</span>
+  </label>
+
+  <section class="editor" id="editor" hidden>
+    <video id="video" controls playsinline></video>
+
+    <div class="timeline">
+      <div class="track"><div class="selection" id="sel"></div></div>
+      <input type="range" id="startR" min="0" value="0" step="0.01" aria-label="Start">
+      <input type="range" id="endR" min="0" value="0" step="0.01" aria-label="End">
+    </div>
+
+    <div class="times">
+      <span><span data-i18n="start">البداية</span>: <b id="startT">00:00.00</b></span>
+      <span><span data-i18n="end">النهاية</span>: <b id="endT">00:00.00</b></span>
+      <span><span data-i18n="length">المدة</span>: <b id="lenT">00:00.00</b></span>
+    </div>
+
+    <div class="actions">
+      <button id="setStart" type="button" data-i18n="setStart">البداية = الوقت الحالي</button>
+      <button id="setEnd" type="button" data-i18n="setEnd">النهاية = الوقت الحالي</button>
+      <button id="preview" type="button" data-i18n="preview">معاينة المقطع</button>
+      <button id="exportBtn" class="primary" type="button" data-i18n="export">قص وتحميل</button>
+    </div>
+
+    <div class="progress" id="progWrap" hidden><div id="prog"></div></div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+
+    <div class="result" id="result" hidden>
+      <video id="outVideo" controls playsinline></video>
+      <a id="dl" class="btn primary" href="#" download="clip.mp4" data-i18n="download">تحميل المقطع</a>
+    </div>
+  </section>
+
+  <p class="note" data-i18n="note"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/umd/index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
